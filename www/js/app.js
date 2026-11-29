@@ -139,6 +139,7 @@ function openCarrier(scac, fromHistory){
   if(!c) return;
   current = c; detailType = null; picked = new Set();
   const r = (store.get(RECENT_KEY) || []).filter(s => s !== scac); r.unshift(scac); store.set(RECENT_KEY, r.slice(0, 6));
+  syncWidget();
   if(!fromHistory) history.pushState({c: scac}, '', '#c=' + encodeURIComponent(scac));
   showTab('lookup');
   $('lookupList').hidden = true; $('carrierDetail').hidden = false;
@@ -424,7 +425,7 @@ $('clearData').onclick = () => {
   const b = $('clearData');
   if(!clearArmed){ b.textContent = 'Tap again to remove'; clearArmed = setTimeout(() => { clearArmed = null; b.textContent = 'Remove contact data'; }, 4000); return; }
   clearTimeout(clearArmed); clearArmed = null; b.textContent = 'Remove contact data';
-  store.del(STORE_KEY); store.del(SUMMARY_KEY); store.del(RECENT_KEY);
+  store.del(STORE_KEY); store.del(SUMMARY_KEY); store.del(RECENT_KEY); syncWidget();
   applyData(null); toast('Contact data removed');
 };
 
@@ -451,6 +452,42 @@ if(!isNativeApp){
   $('a2hs').hidden = !(iOS && !standalone);
 }
 
+/* ---------- Android home-screen widget + app-icon shortcuts ----------
+   The widget reads the recent-carrier list from the Preferences plugin's storage, and its
+   buttons open the app with gimmick:// links: gimmick://lookup[?focus=1], gimmick://distros,
+   gimmick://carrier/<SCAC>. */
+function syncWidget(){
+  const Pref = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Preferences;
+  if(!Pref) return;
+  const recent = (store.get(RECENT_KEY) || []).map(s => DATA.find(c => c.scac === s)).filter(Boolean).slice(0, 4)
+    .map(c => ({s: c.scac, n: c.name}));
+  Pref.set({key: 'widget_recent', value: JSON.stringify(recent)}).catch(() => {});
+}
+function handleLink(url){
+  let u; try{ u = new URL(url); }catch(e){ return false; }
+  if(u.protocol !== 'gimmick:') return false;
+  const where = u.host || u.pathname.replace(/^\/+/, '').split('/')[0];
+  const backToList = () => { if(current){ closeCarrier(); history.replaceState({}, '', location.pathname + location.search); } };
+  if(where === 'distros'){ backToList(); showTab('distro'); return true; }
+  if(where === 'carrier'){
+    const scac = decodeURIComponent((u.host ? u.pathname : u.pathname.replace(/^\/+carrier/, '')).replace(/^\/+/, ''));
+    if(DATA.some(c => c.scac === scac)){ openCarrier(scac); return true; }
+    backToList(); showTab('lookup'); toast(DATA.length ? `${scac} isn't in the current contact list` : 'Upload the contact list first'); return true;
+  }
+  // gimmick://lookup (or anything else): carrier search, keyboard up if asked
+  backToList(); showTab(DATA.length ? 'lookup' : 'update');
+  if(DATA.length && u.searchParams.get('focus')){ q.value = ''; $('clearQ').hidden = true; renderList(); setTimeout(() => q.focus(), 350); }
+  return true;
+}
+window.handleLink = handleLink;   // also used by tests
+
 /* ---------- init ---------- */
 applyData(store.get(STORE_KEY));
 history.replaceState({}, '', location.pathname + location.search);
+syncWidget();
+(function listenForLinks(){
+  const AppP = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+  if(!AppP) return;
+  AppP.addListener('appUrlOpen', e => { if(e && e.url) handleLink(e.url); });
+  AppP.getLaunchUrl().then(r => { if(r && r.url) handleLink(r.url); }).catch(() => {});
+})();

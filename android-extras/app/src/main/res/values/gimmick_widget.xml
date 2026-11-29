@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gw_title">Gimmick Contacts</string>
+    <string name="gw_desc">Find a carrier, open Distros, or jump to a recent carrier</string>
+    <string name="gw_find">🔍 Find carrier</string>
+    <string name="gw_distros">✉ Distros</string>
+    <string name="gw_recent">RECENT CARRIERS</string>
+    <string name="gw_empty">Carriers you open in the app show up here for one-tap access.</string>
+    <string name="sc_find_short">Find carrier</string>
+    <string name="sc_find_long">Find a carrier</string>
+    <string name="sc_distros_short">Distros</string>
+    <string name="sc_distros_long">Email distributions</string>
+
+    <style name="GwRecent">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:background">@drawable/gw_chip</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:visibility">gone</item>
+    </style>
+</resources>

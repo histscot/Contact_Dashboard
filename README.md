@@ -15,6 +15,11 @@ Open **https://histscot.github.io/Contact_Dashboard/** in Safari, tap **Share �
 3. Open the download. The first time, Android asks you to allow your browser to install unknown apps. Allow it, then tap **Install**.
 4. Open the app, go to **Update**, and upload the contact list `.xlsx` (from Downloads, Drive, OneDrive or a saved email attachment).
 
+#### Home-screen widget and shortcuts (Android)
+
+- **Widget:** long-press an empty spot on your home screen → **Widgets** → **Gimmick Contacts**, and drag it onto the screen (resizable). It has **Find carrier** (opens the search with the keyboard up), **Distros**, and your **4 most recently opened carriers**. Tap one to go straight to that carrier's page. The recent list refreshes each time you leave the app.
+- **Shortcuts:** long-press the app icon for **Find carrier** and **Distros**.
+
 Every push to `main` builds a new APK automatically (**Actions → Build Android APK**) and publishes it as a new release.
 
 ## Using the app
@@ -49,6 +54,7 @@ Android installs a new version over an old one only when both are signed with th
 | `www/js/contacts-data.js` | `.xlsx` reader and contact-list rules (same as the desktop dashboard) |
 | `assets/` | App icon and splash screen sources |
 | `capacitor.config.json` | App id and name |
+| `android-extras/`, `tools/add_android_extras.py` | Android home-screen widget and app-icon shortcuts, added to the generated project at build time |
 | `.github/workflows/android.yml` | Builds the APK and publishes the release |
 
 To try the UI in a desktop browser, run `npx http-server www` and open the printed address.

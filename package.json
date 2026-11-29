@@ -9,8 +9,10 @@
   },
   "dependencies": {
     "@capacitor/android": "7.6.9",
+    "@capacitor/app": "7.1.2",
     "@capacitor/clipboard": "7.0.4",
-    "@capacitor/core": "7.6.9"
+    "@capacitor/core": "7.6.9",
+    "@capacitor/preferences": "7.0.4"
   },
   "devDependencies": {
     "@capacitor/assets": "3.0.5",

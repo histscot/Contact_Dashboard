@@ -42,6 +42,9 @@ jobs:
       - name: Sync web app into Android project
         run: npx cap sync android
 
+      - name: Add home-screen widget and app-icon shortcuts
+        run: python3 tools/add_android_extras.py
+
       - name: Set version
         run: |
           sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" android/app/build.gradle

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press the app icon for these. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="find"
+        android:shortcutLongLabel="@string/sc_find_long"
+        android:shortcutShortLabel="@string/sc_find_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="gimmick://lookup?focus=1"
+            android:targetClass="com.gaspari.transportcontacts.MainActivity"
+            android:targetPackage="com.gaspari.transportcontacts" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="distros"
+        android:shortcutLongLabel="@string/sc_distros_long"
+        android:shortcutShortLabel="@string/sc_distros_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="gimmick://distros"
+            android:targetClass="com.gaspari.transportcontacts.MainActivity"
+            android:targetPackage="com.gaspari.transportcontacts" />
+    </shortcut>
+</shortcuts>
